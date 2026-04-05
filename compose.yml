@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: ${PORT:-3000}
+      MONGODB_URI: mongodb://localmatch:localmatch@mongo:27017/localmatch-ai?authSource=admin
+      SWAGGER_PATH: ${SWAGGER_PATH:-docs}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_PRETTY: ${LOG_PRETTY:-false}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - '${PORT:-3000}:3000'
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: localmatch
+      MONGO_INITDB_ROOT_PASSWORD: localmatch
+      MONGO_INITDB_DATABASE: localmatch-ai
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ ping: 1 })']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
