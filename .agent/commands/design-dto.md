@@ -13,6 +13,8 @@ This command exists to define clear, validated, and well-documented API contract
 
 This command focuses on contract design, not on full endpoint implementation.
 
+It may provide DTO code in the response, but it must not edit repository files unless the user explicitly confirms that the design should be applied.
+
 Use it when the endpoint or feature direction is clear enough to design the request and response contracts, but before or during implementation.
 
 If the requirement is still ambiguous at the business or API-contract level, stop and recommend using `analyze-card.md` first.
@@ -295,6 +297,7 @@ Include:
 
 ## Restrictions
 
+- Do not modify repository files without explicit user confirmation
 - Do not implement controller or service logic
 - Do not skip validation rules
 - Do not create vague DTOs

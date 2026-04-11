@@ -6,6 +6,8 @@ Design and scaffold a new feature module for the LocalMatch AI backend following
 
 This command focuses on module design and scaffolding, not on implementing full endpoint behavior.
 
+Any scaffolding or file creation requires explicit user confirmation after the proposed structure is explained.
+
 Use this command only when a new business-facing module is actually justified.
 
 Do not use it to create speculative folders, technical support areas, or placeholder structure without a clear responsibility.
@@ -197,9 +199,26 @@ Do not duplicate technical or business structure that already exists elsewhere.
 
 ---
 
+## Mandatory Confirmation Gate
+
+Before scaffolding or editing any repository file, you MUST:
+
+- summarize the proposed module boundary and initial structure
+- identify the files or folders that would be created or updated
+- ask for explicit user confirmation
+- wait for a clear approval before editing files
+
+Important:
+
+- the original request to create the module authorizes analysis and structure design only
+- it does not authorize scaffolding by itself
+- without confirmation, stop after the proposal
+
+---
+
 ## Step 7 - Scaffold the Module
 
-If the module is justified and clear, scaffold the minimal necessary files.
+If the module is justified and clear, scaffold the minimal necessary files only after explicit user confirmation.
 
 ### 7.1 Module File
 
@@ -304,6 +323,7 @@ Do not dump large code blocks unless the user explicitly asks for them.
 
 ## Restrictions
 
+- Do not modify repository files without explicit user confirmation
 - Do not create a module when an existing one should own the work
 - Do not overengineer the structure
 - Do not create empty technical abstractions just in case

@@ -6,7 +6,7 @@ Analyze and debug a failing or incorrect endpoint in the LocalMatch AI backend.
 
 This command is designed to find the real root cause of endpoint problems and propose a safe, project-aligned fix.
 
-It focuses on diagnosis first, then fix guidance, and only then implementation if the user explicitly wants the fix applied.
+It focuses on diagnosis first, then fix guidance, and only then implementation if the user explicitly confirms the fix should be applied.
 
 Do not jump straight into patching symptoms.
 
@@ -237,7 +237,19 @@ Rules:
 - do not propose inconsistent response or error shapes
 - if the bug comes from a shared layer, say clearly that the fix may affect more than one endpoint
 
-If implementation is not explicitly requested, stop at diagnosis and fix guidance.
+If implementation is not explicitly confirmed after the fix plan is presented, stop at diagnosis and fix guidance.
+
+Before modifying any repository file, you MUST:
+
+- summarize the proposed fix briefly
+- identify the affected files or layers
+- ask for explicit user confirmation
+- wait for a clear approval before editing files
+
+Important:
+
+- the original debug request authorizes investigation only
+- it does not authorize file edits by itself
 
 ---
 
@@ -325,6 +337,7 @@ Always respond with:
 
 ## Restrictions
 
+- Do not modify repository files without explicit user confirmation
 - Do not jump straight to random fixes
 - Do not hide uncertainty
 - Do not propose fixes that break architecture

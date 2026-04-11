@@ -4,7 +4,7 @@
 
 Design and implement a complete endpoint for the LocalMatch AI backend following the current project architecture, standards, and NestJS-native patterns.
 
-This command must think first, then implement.
+This command must think first, then request confirmation, and only then implement.
 
 It is intended for tasks that are clear enough to build, not for vague cards that still need discovery.
 
@@ -166,9 +166,26 @@ Do not create new abstractions when an existing NestJS-native pattern or local p
 
 ---
 
+## Mandatory Confirmation Gate
+
+After the endpoint design is clear and before changing any repository file, you MUST:
+
+- summarize the intended implementation briefly
+- identify the affected module or files
+- ask for explicit user confirmation
+- wait for a clear approval before editing files
+
+Important:
+
+- the original request to create the endpoint only authorizes analysis and design
+- it does not authorize file edits by itself
+- without confirmation, stop after the design and proposed implementation plan
+
+---
+
 ## Step 5 - Implement
 
-When the endpoint is clear and aligned, implement the endpoint end to end.
+Implement the endpoint end to end only after the confirmation gate has been satisfied.
 
 This includes updating or creating only the pieces that are actually needed.
 
@@ -306,6 +323,7 @@ Do not dump large code blocks unless the user explicitly asks for them.
 
 ## Restrictions
 
+- Do not modify repository files without explicit user confirmation
 - Do not skip validation
 - Do not mix controller and service responsibilities
 - Do not ignore project standards
