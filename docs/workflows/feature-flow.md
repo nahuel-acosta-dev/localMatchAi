@@ -15,6 +15,7 @@ This is a project workflow document, not an agent command.
 - Start with clarity before implementation
 - Prefer existing module boundaries before creating new ones
 - Use NestJS-native patterns
+- Follow `.agent/.agent.md` for response language and confirmation behavior
 - Keep API contracts consistent with `docs/api/api-standards.md`
 - Validate with tests and manual Swagger checks before closing the work
 - End with a clean branch and commit proposal
@@ -237,3 +238,9 @@ If the task is done and you want to clean up git history:
 This workflow should evolve with the project.
 
 If new recurring steps appear often enough, they can later become dedicated commands instead of remaining manual process steps.
+
+Any new command added to `.agent/commands/` must:
+
+- inherit the response language from the active user conversation
+- keep technical identifiers in their required exact form when needed
+- require explicit user confirmation before modifying repository files
